@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "mcdaliu"
+            }
+        ],
+        "Category": "Weather",
+        "Description": "面板天气组件：实时天气与未来 7 天预报（数据来自和风天气 QWeather）",
+        "Description[en]": "Panel weather widget with current conditions and a 7-day forecast (data by QWeather)",
+        "Icon": "weather-few-clouds",
+        "Id": "org.mcdaliu.plasma.weatherpane",
+        "License": "GPL-3.0-or-later",
+        "Name": "天气窗",
+        "Name[en]": "WeatherPane",
+        "Version": "1.0.0",
+        "Website": "https://github.com/MC-DALIU/WeatherPane"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

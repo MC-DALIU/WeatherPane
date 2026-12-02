@@ -1,0 +1,6 @@
+dist/
+*.tar.gz
+__pycache__/
+*.pyc
+*.qmlc
+*.jsc

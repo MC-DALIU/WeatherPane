@@ -1,0 +1,40 @@
+# Changelog / 更新日志
+
+## 1.0.0
+
+First public release. / 首个公开发布版本。
+
+### English
+
+- Panel widget: current weather icon and temperature, red dot while an alert is active, middle click to
+  refresh, tooltip with city, feels-like, wind, humidity and update time
+- Details popup: current conditions, weather alerts, air quality (AQI), humidity / wind / pressure /
+  visibility / UV index / precipitation, the next 24 hours, a 7-day forecast with a temperature range bar,
+  sunrise, sunset and moon phase
+- Settings: API Host and API KEY (masked with a reveal toggle), connection test, GeoAPI city search,
+  refresh interval, interface language, per-section switches, icon source
+- Four wind direction conventions: 16-point “west by south”, 16-point “west-south-west”, 8-point, degrees
+- Three icon sources with automatic fallback: monochrome font, system icon theme, custom folder
+- Translations: Simplified Chinese and English built in, user language files via JSON
+- Settings button in the popup and in the first-run block (a desktop widget cannot rely on a context menu)
+- Engineering: QWeather v1 API with a per-account host; layered refresh with exponential backoff
+  (current/alerts 10 min, hourly ≥30 min, AQI ≥60 min, daily ≥180 min); debounced city switch with a
+  request-generation guard; pure-JS networking and parsing layer with 19 unit tests, a local fake API,
+  QML render previews and a city-switch regression test
+
+### 中文
+
+- 面板小组件：实时天气图标 + 温度，预警时图标角标红点；中键单击立即刷新；
+  悬停提示城市、体感、风向、湿度与更新时间
+- 详情弹窗：实时天气、生效中的天气预警、空气质量（AQI）、湿度/风/气压/能见度/紫外线/降水六项指标、
+  未来 24 小时、未来 7 天预报（含温度区间条）、日出日落与月相
+- 设置页：API Host / API KEY（密码框，可临时显示）、连接测试、基于 GeoAPI 的城市搜索、
+  自动刷新间隔、界面语言、各区块开关、图标来源
+- 风向四种显示口径：16 方位「西偏南风」/ 16 方位「西西南风」/ 8 方位 / 原始角度
+- 图标来源三档：单色字体（默认）/ 系统图标主题 / 自定义图标目录，缺失自动回退
+- 多语言：内置简体中文与英文，支持导入自定义语言文件（JSON）
+- 弹窗内与首启界面都提供设置按钮（桌面组件不能依赖右键菜单）
+- 工程：全部走和风天气 v1 接口（每账号独立 API Host）；分层刷新 + 指数退避
+  （实时/预警 10 分钟、逐小时 ≥30 分钟、AQI ≥60 分钟、7 天 ≥180 分钟）；
+  城市切换防抖 + 请求代次校验；纯 JS 网络/解析层，19 项单元测试 + 本地假 API + QML 渲染预览 +
+  城市切换回归测试

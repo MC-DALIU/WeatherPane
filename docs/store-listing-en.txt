@@ -1,0 +1,74 @@
+WeatherPane is a weather widget for KDE Plasma 6.
+
+The panel shows a weather icon and the current temperature. Click it to open a
+popup with the details and a 7-day forecast.
+
+FEATURES
+
+Panel
+- Weather icon and current temperature; vertical panels switch to a stacked layout
+- A red dot appears while a weather alert is active
+- Middle click refreshes immediately
+- Hover tooltip with city, feels-like, wind, humidity and update time
+
+Popup
+- Current conditions, feels-like, today's high/low
+- Weather alerts with severity colouring and validity
+- Air quality: AQI badge, category, main pollutant, health advice
+- Six metrics: humidity, wind, pressure, visibility, UV index, precipitation
+- Next 24 hours with precipitation probability
+- Next 7 days with a temperature range bar
+- Sunrise, sunset and moon phase
+
+Settings
+- API Host and API KEY (masked, with a reveal toggle), connection test, city search
+- Refresh interval, interface language, icon source, per-section switches
+- Four wind direction conventions: 16-point (west by south), 16-point
+  (west-south-west), 8-point, or the raw bearing
+
+Translations
+- Simplified Chinese and English are built in
+- Add another language by dropping a JSON file into a folder you choose
+
+Icons
+- Monochrome font (default), system icon theme, or your own icon folder
+- All sources fall back automatically, so an icon is never blank
+
+WHY YOU NEED YOUR OWN API HOST
+
+QWeather assigns a unique API Host to every developer account, and the public
+hosts are being retired. A wrong host returns 403 immediately. This widget only
+uses the current v1 API.
+
+BEFORE FIRST USE (FREE)
+
+1. Create a project and a credential at console.qweather.com
+   (authentication method: API KEY)
+2. Copy your API Host from the console's Settings page
+3. Copy the API Key from Project management
+4. Right-click the widget, choose Configure, fill in both, press Test connection,
+   then search for your city
+
+The free tier covers 50000 requests per month. The default configuration uses
+about 11000 requests per month.
+
+INSTALL
+
+Download the .tar.gz file and use "Get New Widgets - Install from local file", or:
+
+kpackagetool6 --type Plasma/Applet --install org.mcdaliu.plasma.weatherpane-1.0.0.tar.gz
+
+After updating an already-added widget, restart the shell once:
+systemctl --user restart plasma-plasmashell.service
+
+NOTES
+
+- Requires Plasma 6 (Qt 6)
+- A widget placed on the desktop cannot show its context menu on right click;
+  enter Edit Mode instead, or use the settings button in the popup
+- This is a third-party open-source component, not an official QWeather product
+- Licence: GPL-3.0-or-later; the bundled icons are QWeather Icons (CC BY 4.0)
+- AI-generated project: design decisions and acceptance testing were done by a
+  human, the code and documentation were written by an AI coding agent
+
+Project page and issue tracker: https://github.com/MC-DALIU/WeatherPane
