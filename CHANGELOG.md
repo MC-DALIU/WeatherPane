@@ -1,5 +1,30 @@
 # Changelog / 更新日志
 
+## 1.0.1
+
+Patch release. / 补丁版本。
+
+### English
+
+- Fixed the network error banner printing a literal `%1` instead of the reason: the error argument was
+  written to the wrong object, so it stayed empty
+- A missing translation argument no longer leaves a `%1` placeholder in the text
+- The banner now names the dataset that failed (current conditions, hourly, daily, air quality, alerts)
+  and states that the previous values are still shown
+- Failed requests log one line to the journal with the dataset, failure kind and status, to make issue
+  reports actionable
+- New regression tests: translation placeholders, dataset labels, and a guard that a file reading `root.*`
+  must declare its own `id: root`
+
+### 中文
+
+- 修复网络错误横幅把 `%1` 原样显示出来的问题：错误参数写到了错误的对象上，导致取到空值
+- 翻译参数缺失时不再残留 `%1` 占位符
+- 横幅现在会说明是哪一项数据没更新（实时天气 / 未来 24 小时 / 未来 7 天 / 空气质量 / 天气预警），
+  并提示下方仍是上一次成功获取的结果
+- 请求失败会往 journal 写一行日志（数据集、失败类型、状态码），便于反馈问题
+- 新增回归测试：翻译占位符、数据集键完整性、以及"读了 `root.*` 的文件必须自己声明 `id: root`"
+
 ## 1.0.0
 
 First public release. / 首个公开发布版本。

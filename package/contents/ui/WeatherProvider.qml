@@ -46,6 +46,9 @@ Item {
     property int i18nRevision: 0
     property string _errorKey: ""
     property var _errorArg: null
+    property string _errorDataset: ""
+    // Second line of the banner: which dataset stayed at its previous value.
+    property string errorHint: ""
 
     onI18nRevisionChanged: {
         provider.retranslate();
@@ -61,6 +64,9 @@ Item {
 
     function retranslate() {
         errorText = _errorKey.length > 0 ? I18n.t(_errorKey, _errorArg) : "";
+        errorHint = (_errorKey.length > 0 && _errorDataset.length > 0 && hasData)
+            ? I18n.t("popup.failedDataset", I18n.t("dataset." + _errorDataset))
+            : "";
         var age = updatedAt > 0 ? Fmt.ageValue(updatedAt, nowMs) : null;
         updatedText = age ? I18n.t(age.key, age.n) : "";
     }
@@ -210,6 +216,7 @@ Item {
             fatal = false;
         }
         errorText = "";
+        errorHint = "";
         if (!configured) {
             // Not an error: the applet simply has no credentials yet.
             errorText = "";
@@ -277,7 +284,7 @@ Item {
                 return;
             }
             if (err) {
-                provider._onError(err);
+                provider._onError(err, kind);
                 return;
             }
             provider._onSuccess(kind, json);
@@ -300,6 +307,7 @@ Item {
         _nextAttemptAt = 0;
         fatal = false;
         errorText = "";
+        errorHint = "";
 
         switch (kind) {
         case "current":
@@ -326,7 +334,7 @@ Item {
         refreshed();
     }
 
-    function _onError(err) {
+    function _onError(err, kind) {
         // A location simply not having this dataset (QWeather answers 400
         // data-not-available, e.g. air quality outside coverage) must not raise
         // a scary banner or stop the other datasets.
@@ -336,7 +344,12 @@ Item {
         }
         const info = QW.errorInfo(err);
         provider._errorKey = info ? info.key : "";
-        root._errorArg = info ? info.arg : null;
+        provider._errorArg = info ? info.arg : null;
+        provider._errorDataset = kind || "";
+        // One line in the journal is worth a support ticket: it names the exact
+        // dataset and failure kind without exposing the key.
+        console.warn("weatherpane: request failed [", kind || "?", "]",
+                     err.kind || "", err.status || loaderStatus(err), err.detail || "");
         provider.retranslate();
         if (QW.isFatalError(err)) {
             fatal = true;

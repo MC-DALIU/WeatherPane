@@ -77,6 +77,7 @@ Item {
     property string weekRangeText: "12° – 29°"
 
     property string errorText: ""
+    property string errorHint: ""
     property bool fatal: false
 
     signal refreshed()

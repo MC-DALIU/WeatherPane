@@ -24,12 +24,8 @@ function t(key, arg1, arg2) {
         return key;
     }
     s = String(s);
-    if (arg1 !== undefined && arg1 !== null) {
-        s = s.replace("%1", arg1);
-    }
-    if (arg2 !== undefined && arg2 !== null) {
-        s = s.replace("%2", arg2);
-    }
+    s = s.replace("%1", arg1 === undefined || arg1 === null ? "" : arg1);
+    s = s.replace("%2", arg2 === undefined || arg2 === null ? "" : arg2);
     return s;
 }
 

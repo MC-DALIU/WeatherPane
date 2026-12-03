@@ -71,7 +71,7 @@ test("every t(\"key\") used in the applet exists in both dictionaries", () => {
     }
     // Keys assembled at runtime (e.g. "weekday." + n) are checked below instead.
     const dynamicPrefixes = ["wind.8.", "wind.16.", "wind.16std.", "weekday.",
-                             "moon.", "uv.", "precip.", "severity.", "age."];
+                             "moon.", "uv.", "precip.", "severity.", "age.", "dataset."];
     const missing = [];
     for (const key of used) {
         if (dynamicPrefixes.some(p => key.startsWith(p)) && !zh[key]) {
@@ -143,4 +143,37 @@ test("components that declare wiring-critical properties actually receive them",
         }
     }
     assert.deepEqual(missing, [], `instantiated without required properties: ${missing.join(", ")}`);
+});
+
+test("dataset labels exist for every dataset the provider can fetch", () => {
+    for (const name of ["current", "hourly", "daily", "air", "alerts"]) {
+        assert.ok(zh[`dataset.${name}`] && en[`dataset.${name}`], `missing dataset.${name}`);
+    }
+    assert.ok(zh["popup.failedDataset"].includes("%1"), "popup.failedDataset should name the dataset");
+});
+
+test("a missing argument never leaves a %1 in the text", () => {
+    const src = fs.readFileSync(path.join(PKG, "code", "i18n.js"), "utf8")
+        .replace(/^\.pragma library\s*$/m, "");
+    const names = [...src.matchAll(/^function\s+([A-Za-z_$][\w$]*)/gm)].map(m => m[1]);
+    // eslint-disable-next-line no-new-func
+    const i18n = new Function(`${src}\nreturn { ${names.join(", ")} };`)();
+    i18n.install(zh, zh);
+    assert.equal(i18n.t("error.network", null), "网络不可用，无法连接和风天气（）");
+    assert.ok(!i18n.t("error.network").includes("%1"), "placeholder must not leak when the argument is missing");
+    assert.equal(i18n.t("age.minutes", 5), "5 分钟前");
+});
+
+test("a file that reads `root.` must declare its own `id: root`", () => {
+    // Guards the class of bug where WeatherProvider's error handler wrote to the
+    // outer applet's property (root._errorArg) instead of its own, so the value
+    // silently stayed null.
+    const offenders = [];
+    for (const file of walk(path.join(PKG, "ui"))) {
+        const src = fs.readFileSync(file, "utf8");
+        if (/\broot\./.test(src) && !/^\s*id:\s*root\b/m.test(src)) {
+            offenders.push(path.relative(ROOT, file));
+        }
+    }
+    assert.deepEqual(offenders, [], `reads root.* without owning it: ${offenders.join(", ")}`);
 });

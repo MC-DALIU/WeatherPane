@@ -56,7 +56,7 @@ INSTALL
 
 Download the .tar.gz file and use "Get New Widgets - Install from local file", or:
 
-kpackagetool6 --type Plasma/Applet --install org.mcdaliu.plasma.weatherpane-1.0.0.tar.gz
+kpackagetool6 --type Plasma/Applet --install org.mcdaliu.plasma.weatherpane-<version>.tar.gz
 
 After updating an already-added widget, restart the shell once:
 systemctl --user restart plasma-plasmashell.service

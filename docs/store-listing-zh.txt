@@ -50,7 +50,7 @@
 
 下载 .tar.gz 后在「获取新组件 -> 从本地文件安装」选择它，或执行：
 
-kpackagetool6 --type Plasma/Applet --install org.mcdaliu.plasma.weatherpane-1.0.0.tar.gz
+kpackagetool6 --type Plasma/Applet --install org.mcdaliu.plasma.weatherpane-<version>.tar.gz
 
 更新已添加的组件后，重启一次 shell 才会加载新代码：
 systemctl --user restart plasma-plasmashell.service

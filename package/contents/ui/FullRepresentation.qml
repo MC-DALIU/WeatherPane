@@ -248,6 +248,16 @@ PlasmaExtras.Representation {
 
                     PlasmaComponents3.Label {
                         Layout.fillWidth: true
+                        visible: root.provider && root.provider.errorHint
+                                 && root.provider.errorHint.length > 0
+                        text: (root.provider && root.provider.errorHint) ? root.provider.errorHint : ""
+                        textFormat: Text.PlainText
+                        wrapMode: Text.Wrap
+                        font: Kirigami.Theme.smallFont
+                    }
+
+                    PlasmaComponents3.Label {
+                        Layout.fillWidth: true
                         visible: root.provider ? root.provider.fatal : false
                         text: root.i18n ? root.i18n.t("popup.errorHint") : ""
                         textFormat: Text.PlainText
