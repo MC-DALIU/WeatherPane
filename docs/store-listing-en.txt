@@ -33,6 +33,9 @@ Translations
 Icons
 - Monochrome font (default), system icon theme, or your own icon folder
 - All sources fall back automatically, so an icon is never blank
+- The monochrome font distinguishes light, moderate, heavy and torrential rain;
+  desktop themes only ship scattered / steady / storm rain, so with theme icons the
+  intensity is read from the text next to the icon
 
 WHY YOU NEED YOUR OWN API HOST
 

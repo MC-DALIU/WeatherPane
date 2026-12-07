@@ -79,9 +79,12 @@ Billing: the **first 50 000 requests per month are free**. The default configura
 - Weather icon + current temperature (vertical panels switch to a stacked layout automatically)
 - **Translations**: Simplified Chinese and English built in, switchable in the settings; you can add
   another language by dropping a JSON file into a folder you choose
-- Three icon sources (Settings → Display): **monochrome font** (default — follows the text colour and
-  stays sharp at any size), **system icon theme** (Breeze/Adwaita/Papirus coloured `weather-*` icons),
-  **custom icon folder** (put `<code>.png` / `<code>.svg` there, missing codes fall back automatically)
+- Three icon sources (Settings → Display): **monochrome font** (default — follows the text colour,
+  stays sharp at any size and distinguishes light / moderate / heavy / torrential rain),
+  **system icon theme** (Breeze/Adwaita/Papirus coloured `weather-*` icons), **custom icon folder**
+  (put `<code>.png` / `<code>.svg` there, missing codes fall back automatically).
+  Note that desktop themes only provide scattered / steady / storm rain, so in theme mode the icon shows
+  the weather *type* while the intensity is carried by the text next to it
 - All three sources fall back through `<code>.png` → `<code>.svg` → monochrome font, so an icon is never blank
 - A red dot appears on the icon while a weather alert is active
 - Hover tooltip: city, feels-like, wind, humidity, update time

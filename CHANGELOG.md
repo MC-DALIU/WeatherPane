@@ -1,5 +1,26 @@
 # Changelog / 更新日志
 
+## 1.0.2
+
+Patch release for the system-icon-theme mapping. / 修正系统图标主题的映射。
+
+### English
+
+- Light rain (小雨) now uses `weather-showers-scattered` instead of the steady-rain icon, so it no longer
+  reads as a downpour; moderate rain and above keep `weather-showers`
+- Freezing rain, sleet, hail and snow showers now map to their own theme icons
+  (`weather-freezing-rain`, `weather-snow-rain`, `weather-hail`, `weather-snow-scattered`)
+- Documented the limitation that desktop themes have no rain-intensity icons: in theme mode the icon shows
+  the weather type and the intensity is carried by the text next to it
+- New test asserting light and moderate rain stay distinguishable in the mapping
+
+### 中文
+
+- 小雨改用 `weather-showers-scattered`（稀疏雨点样式），不再看起来像暴雨；中雨及以上仍用 `weather-showers`
+- 冻雨、雨夹雪、冰雹、阵雪改用主题里各自对应的图标
+- 文档说明桌面主题没有雨量强度图标：选主题图标时，图标表达类型，强度看旁边的文字
+- 新增测试，确保小雨与中雨在映射上可区分
+
 ## 1.0.1
 
 Patch release. / 补丁版本。

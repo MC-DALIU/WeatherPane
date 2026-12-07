@@ -84,7 +84,7 @@ var strings = {
     "settings.iconFont": "Monochrome (follows text colour)",
     "settings.iconTheme": "System icon theme",
     "settings.iconCustom": "Custom icon folder",
-    "settings.iconHint": "Monochrome always works and stays sharp at any size; system icons match your desktop theme (Breeze/Adwaita/Papirus) and are coloured but pale.",
+    "settings.iconHint": "Monochrome always works, stays sharp at any size and distinguishes light, moderate, heavy and torrential rain; system icons match your desktop theme (Breeze/Adwaita/Papirus) and are coloured but pale, and themes only ship scattered/steady/storm rain, so they cannot express intensity.",
     "settings.iconDirPlaceholder": "Icon folder, e.g. /home/me/weather-icons",
     "settings.choose": "Choose…",
     "settings.chooseDirTitle": "Select weather icon folder",

@@ -11,7 +11,7 @@ package.
 git branch -M main
 git remote add origin git@github.com:MC-DALIU/WeatherPane.git
 git push -u origin main
-git push origin v1.0.1
+git push origin v1.0.2
 ```
 
 Suggested repository settings:
@@ -26,8 +26,8 @@ Release:
 bash scripts/build.sh
 ```
 
-Then *Drafts a new release* → tag `v1.0.1` → title `WeatherPane 1.0.1` → paste the body from
-[docs/release-notes-1.0.1.md](release-notes-1.0.1.md) → attach
+Then *Drafts a new release* → tag `v1.0.2` → title `WeatherPane 1.0.2` → paste the body from
+[docs/release-notes-1.0.2.md](release-notes-1.0.2.md) → attach
 `dist/org.mcdaliu.plasma.weatherpane-<version>.tar.gz`.
 
 ---

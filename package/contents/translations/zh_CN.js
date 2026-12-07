@@ -90,7 +90,7 @@ var strings = {
     "settings.iconFont": "单色（跟随文字颜色）",
     "settings.iconTheme": "系统图标主题",
     "settings.iconCustom": "自定义图标目录",
-    "settings.iconHint": "单色始终可用、任何尺寸都清晰；系统图标跟随桌面主题（Breeze/Adwaita/Papirus），彩色但偏淡。",
+    "settings.iconHint": "单色始终可用、任何尺寸都清晰，且能区分小雨/中雨/大雨/暴雨；系统图标跟随桌面主题（Breeze/Adwaita/Papirus），彩色但偏淡，且主题只有「阵雨/雨/雷雨」几种，无法表达雨量强度。",
     "settings.iconDirPlaceholder": "图标目录，例如 /home/me/天气图标",
     "settings.choose": "选择…",
     "settings.chooseDirTitle": "选择天气图标目录",

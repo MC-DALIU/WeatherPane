@@ -177,3 +177,19 @@ test("a file that reads `root.` must declare its own `id: root`", () => {
     }
     assert.deepEqual(offenders, [], `reads root.* without owning it: ${offenders.join(", ")}`);
 });
+
+test("theme icon mapping keeps light and moderate rain distinguishable", () => {
+    const src = fs.readFileSync(path.join(PKG, "code", "theme-icons.js"), "utf8")
+        .replace(/^\.pragma library\s*$/m, "");
+    const nameFor = new Function(`${src}\nreturn nameFor;`)();
+    assert.equal(nameFor("305"), "weather-showers-scattered", "light rain must not look like a downpour");
+    assert.equal(nameFor("306"), "weather-showers");
+    assert.notEqual(nameFor("305"), nameFor("306"));
+    assert.equal(nameFor("313"), "weather-freezing-rain");
+    assert.equal(nameFor("404"), "weather-snow-rain");
+    assert.equal(nameFor("304"), "weather-hail");
+    assert.equal(nameFor("999"), "", "unmapped codes must fall back to the font");
+    for (const code of ["100", "104", "305", "302", "400", "501"]) {
+        assert.match(nameFor(code), /^weather-[a-z-]+$/);
+    }
+});
