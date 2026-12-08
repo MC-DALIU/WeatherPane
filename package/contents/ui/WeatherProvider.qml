@@ -380,18 +380,9 @@ Item {
 
 
         // Hourly -------------------------------------------------------------
-        var rows = [];
-        for (var i = 0; i < hourly.length; ++i) {
-            var h = hourly[i];
-            rows.push({
-                label: i === 0 ? I18n.t("popup.now") : Fmt.clock(h.time, off),
-                code: h.code,
-                text: h.text,
-                temp: Fmt.roundTemp(h.temp) + "°",
-                pop: isNaN(h.pop) ? "" : Math.round(h.pop * 100) + "%"
-            });
-        }
-        hourlyRows = rows;
+        hourlyRows = Fmt.hourlyCells(hourly, current ? current.temp : NaN,
+                                     current ? current.code : "",
+                                     off, now, I18n.t("popup.now"));
 
         // Daily --------------------------------------------------------------
         // "今天" deserves care: the daily endpoint reports the extremes of the

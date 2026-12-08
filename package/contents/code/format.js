@@ -247,6 +247,44 @@ function remainingTodayRange(hourlyRows, currentTemp, offsetMinutes, nowMs) {
     return {max: max, min: min, count: count};
 }
 
+// Cells for the 24-hour strip.
+//
+// The hourly endpoint starts at the *next* full hour, so the naive "first row is
+// now" labelling lost that hour: at 10:27 the strip read "现在, 12:00, 13:00…"
+// because the 11:00 row was relabelled. Here "now" gets its own cell built from
+// the current observation, and every hourly row keeps its real clock label.
+function hourlyCells(hourly, currentTemp, currentCode, offsetMinutes, nowMs, nowLabel) {
+    var cells = [];
+    var temp = num(currentTemp, NaN);
+    if (!isNaN(temp)) {
+        cells.push({
+            label: String(nowLabel || ""),
+            code: String(currentCode || ""),
+            temp: roundTemp(temp) + "°",
+            pop: ""
+        });
+    }
+    var rows = hourly || [];
+    var cutoff = num(nowMs, Date.now()) - 45 * 60000;
+    for (var i = 0; i < rows.length; ++i) {
+        var row = rows[i] || {};
+        var t = num(row.temp, NaN);
+        if (isNaN(t)) {
+            continue;
+        }
+        if (hasExplicitOffset(row.time) && Date.parse(String(row.time).trim()) < cutoff) {
+            continue; // already gone, do not show a past hour in a forecast strip
+        }
+        cells.push({
+            label: clock(row.time, offsetMinutes),
+            code: String(row.code || ""),
+            temp: roundTemp(t) + "°",
+            pop: isNaN(num(row.pop, NaN)) ? "" : Math.round(num(row.pop, 0) * 100) + "%"
+        });
+    }
+    return cells;
+}
+
 // ---------------------------------------------------------------- misc
 
 function uvKey(uv) {

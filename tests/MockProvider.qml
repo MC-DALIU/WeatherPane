@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import QtQuick
+import "../package/contents/code/format.js" as Fmt
 
 
 // Stand-in for ui/WeatherProvider.qml with hand-written data, so the views can
@@ -89,20 +90,23 @@ Item {
     }
 
     Component.onCompleted: {
-        var hours = [];
+        // 走和真实 provider 相同的取整点逻辑：第一格「现在」来自实时观测，
+        // 其余按真实整点标注（否则「现在」会顶掉下一个整点）。
+        var raw = [];
         var codes = ["100", "101", "104", "300", "305", "306", "400"];
         var texts = ["晴", "多云", "阴", "阵雨", "小雨", "中雨", "小雪"];
+        var base = new Date();
+        base.setMinutes(0, 0, 0);
+        base.setHours(base.getHours() + 1);            // hourly 从下一个整点开始
         for (var i = 0; i < 24; ++i) {
-            var k = i % codes.length;
-            hours.push({
-                label: i === 0 ? tr("popup.now") : ((14 + i) % 24 < 10 ? "0" : "") + ((14 + i) % 24) + ":00",
-                code: codes[k],
-                text: texts[k],
-                temp: Math.round(18 + 5 * Math.sin(i / 3)) + "°",
-                pop: i % 3 === 0 ? (10 + (i * 7) % 60) + "%" : ""
+            raw.push({
+                time: new Date(base.getTime() + i * 3600000).toISOString(),
+                code: codes[i % codes.length],
+                temp: 18 + 5 * Math.sin(i / 3),
+                pop: i % 3 === 0 ? (10 + (i * 7) % 60) / 100 : NaN
             });
         }
-        hourlyRows = hours;
+        hourlyRows = Fmt.hourlyCells(raw, 21, "100", 480, Date.now(), tr("popup.now"));
 
         var days = [];
         var mins = [13, 14, 15, 12, 11, 16, 17];

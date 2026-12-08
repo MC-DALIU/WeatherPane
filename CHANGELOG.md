@@ -1,5 +1,24 @@
 # Changelog / 更新日志
 
+## 1.0.4
+
+Patch release for the 24-hour strip. / 修正 24 小时条的时间标注。
+
+### English
+
+- "Now" is its own cell built from the current observation; every hourly cell keeps its real clock label.
+  Before, the first hourly row (the next full hour) was relabelled "now", so at 10:27 the strip jumped from
+  "now" straight to 12:00 and the 11:00 reading disappeared
+- Hourly rows that are already in the past are skipped
+- The cell building is a pure function in `format.js` with a unit test
+
+### 中文
+
+- 「现在」改用实时观测单独成一格，后续每小时保留真实整点标注；
+  之前第一个整点（11:00）被改写成「现在」，于是 10:27 看过去就像直接跳到了 12:00
+- 已过去的整点会被跳过
+- 这段逻辑抽成 `format.js` 的纯函数并补了单测
+
 ## 1.0.3
 
 Patch release for the "today" temperature range. / 修正「今天」的温度区间。

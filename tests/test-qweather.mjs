@@ -326,3 +326,23 @@ test("remainingTodayRange only counts the hours still ahead today", () => {
     assert.equal(only.count, 0);
     assert.equal(only.max, 21.5);
 });
+
+test("hourlyCells gives \"now\" its own cell and keeps real clock labels", () => {
+    const off = 480;
+    const now = Date.parse("2026-12-08T02:27:00Z");   // 10:27 local
+    const hourly = [
+        {time: "2026-12-08T11:00+08:00", temp: 16.02, code: "101", pop: 0},
+        {time: "2026-12-08T12:00+08:00", temp: 16.1, code: "101", pop: 0.02},
+        {time: "2026-12-08T13:00+08:00", temp: 15.4, code: "305", pop: 0.18}
+    ];
+    const cells = fmt.hourlyCells(hourly, 14.97, "104", off, now, "现在");
+    assert.equal(cells.length, 4, "now + three hourly cells");
+    assert.equal(cells[0].label, "现在");
+    assert.equal(cells[0].temp, "15°");
+    // 11:00 must be there — that was the bug: it used to be relabelled as "现在".
+    assert.equal(cells[1].label, "11:00");
+    assert.equal(cells[2].label, "12:00");
+    assert.equal(cells[3].pop, "18%");
+    // Without an observation the strip simply starts at the first hourly row.
+    assert.equal(fmt.hourlyCells(hourly, NaN, "", off, now, "现在")[0].label, "11:00");
+});
