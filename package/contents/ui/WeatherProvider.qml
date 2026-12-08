@@ -377,7 +377,7 @@ Item {
             currentTempText = "—";
             currentFeelsText = "";
         }
-        currentRangeText = todayRow ? Fmt.roundTemp(todayRow.max) + "° / " + Fmt.roundTemp(todayRow.min) + "°" : "";
+
 
         // Hourly -------------------------------------------------------------
         var rows = [];
@@ -394,15 +394,35 @@ Item {
         hourlyRows = rows;
 
         // Daily --------------------------------------------------------------
+        // "今天" deserves care: the daily endpoint reports the extremes of the
+        // whole calendar day, which may already be in the past (a cold front at
+        // 09:00 turns a 25° morning into a 16° afternoon). Showing 25° right next
+        // to a 24 h strip whose maximum is 16° looks like a bug, so today's row
+        // shows what is still ahead and keeps the whole-day range for the tooltip.
+        var remaining = Fmt.remainingTodayRange(hourly, current ? current.temp : NaN, off, now);
+        var showsRemaining = remaining.count >= 3 && isFinite(remaining.max) && isFinite(remaining.min);
+
+        var display = [];
         var days = [];
         var minAll = Infinity;
         var maxAll = -Infinity;
         for (var d = 0; d < daily.length; ++d) {
-            if (!isNaN(daily[d].min) && daily[d].min < minAll) {
-                minAll = daily[d].min;
+            var entry = daily[d];
+            var useRemaining = d === 0 && showsRemaining;
+            var shownMax = useRemaining ? remaining.max : entry.max;
+            var shownMin = useRemaining ? remaining.min : entry.min;
+            display.push({
+                max: shownMax,
+                min: shownMin,
+                fullMax: entry.max,
+                fullMin: entry.min,
+                remaining: useRemaining
+            });
+            if (!isNaN(shownMin) && shownMin < minAll) {
+                minAll = shownMin;
             }
-            if (!isNaN(daily[d].max) && daily[d].max > maxAll) {
-                maxAll = daily[d].max;
+            if (!isNaN(shownMax) && shownMax > maxAll) {
+                maxAll = shownMax;
             }
         }
         if (!isFinite(minAll)) {
@@ -414,23 +434,27 @@ Item {
         var span = Math.max(1, maxAll - minAll);
         for (var j = 0; j < daily.length; ++j) {
             var day = daily[j];
+            var shown = display[j];
             days.push({
                 label: I18n.t(Fmt.relativeDayKey(day.start, off, now)),
                 date: Fmt.shortDate(day.start, off),
                 code: day.code,
                 text: day.text,
                 nightText: day.nightText,
-                max: Fmt.roundTemp(day.max) + "°",
-                min: Fmt.roundTemp(day.min) + "°",
+                max: Fmt.roundTemp(shown.max) + "°",
+                min: Fmt.roundTemp(shown.min) + "°",
+                fullRange: Fmt.roundTemp(shown.fullMin) + "° – " + Fmt.roundTemp(shown.fullMax) + "°",
+                remaining: shown.remaining,
                 pop: isNaN(day.pop) ? "" : Math.round(day.pop * 100) + "%",
-                maxRatio: isNaN(day.max) ? 0 : (day.max - minAll) / span,
-                minRatio: isNaN(day.min) ? 0 : (day.min - minAll) / span,
+                maxRatio: isNaN(shown.max) ? 0 : (shown.max - minAll) / span,
+                minRatio: isNaN(shown.min) ? 0 : (shown.min - minAll) / span,
                 wind: isNaN(day.windScale)
                     ? ""
                     : I18n.t("wind.scale", Math.round(day.windScale))
             });
         }
         dailyRows = days;
+        currentRangeText = days.length > 0 ? days[0].max + " / " + days[0].min : "";
         weekRangeText = daily.length > 0
             ? Fmt.roundTemp(minAll) + "° – " + Fmt.roundTemp(maxAll) + "°"
             : "";

@@ -53,6 +53,7 @@ var strings = {
     "popup.uv": "紫外线",
     "popup.precip": "降水",
     "popup.barTip": "彩色段 = 当天 %1；灰条全长 = 本周 %2",
+    "popup.barTipRemaining": "彩色段 = 剩余时段 %1；今天全天 %2；灰条全长 = 本周 %3",
     "popup.alertExpires": "有效至 %1",
     "popup.attribution": "数据来源 <a href=\"https://www.qweather.com\">和风天气 QWeather</a> · 图标 <a href=\"https://icons.qweather.com\">QWeather Icons</a> (CC BY 4.0)",
 

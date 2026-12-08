@@ -107,9 +107,12 @@ RowLayout {
                     return "";
                 }
                 var range = root.info.min + " – " + root.info.max;
-                return root.i18n
-                    ? root.i18n.t("popup.barTip", range, root.weekRange)
-                    : range;
+                if (!root.i18n) {
+                    return range;
+                }
+                return root.info.remaining
+                    ? root.i18n.t("popup.barTipRemaining", range, root.info.fullRange, root.weekRange)
+                    : root.i18n.t("popup.barTip", range, root.weekRange);
             }
         }
     }

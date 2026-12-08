@@ -48,6 +48,7 @@ var strings = {
     "popup.uv": "UV index",
     "popup.precip": "Precipitation",
     "popup.barTip": "Coloured part = today %1; full bar = this week %2",
+    "popup.barTipRemaining": "Coloured part = rest of today %1; whole day %2; full bar = this week %3",
     "popup.alertExpires": "until %1",
     "popup.attribution": "Data by <a href=\"https://www.qweather.com\">QWeather</a> · icons <a href=\"https://icons.qweather.com\">QWeather Icons</a> (CC BY 4.0)",
 

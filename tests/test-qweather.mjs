@@ -306,3 +306,23 @@ test("small text helpers return translation keys", () => {
     assert.equal(fmt.shortDate("2024-08-11T04:22Z", 480), "8/11");
     assert.equal(fmt.weekdayKey("2024-08-11T04:22Z", 480), "weekday.0");
 });
+
+test("remainingTodayRange only counts the hours still ahead today", () => {
+    const off = 480;                                   // UTC+8
+    const now = Date.parse("2026-12-08T02:20:00Z");    // 10:20 local, 12-08
+    const hourly = [
+        {time: "2026-12-08T11:00+08:00", temp: 16},
+        {time: "2026-12-08T12:00+08:00", temp: 15},
+        {time: "2026-12-08T13:00+08:00", temp: 17},
+        {time: "2026-12-08T20:00+08:00", temp: 12},
+        {time: "2026-12-09T03:00+08:00", temp: 9}      // tomorrow, must be ignored
+    ];
+    const r = fmt.remainingTodayRange(hourly, 16.4, off, now);
+    assert.equal(r.count, 4);
+    assert.equal(r.max, 17);
+    assert.equal(r.min, 12);
+    // Without hourly data it degrades to the current temperature.
+    const only = fmt.remainingTodayRange([], 21.5, off, now);
+    assert.equal(only.count, 0);
+    assert.equal(only.max, 21.5);
+});

@@ -103,6 +103,7 @@ Billing: the **first 50 000 requests per month are free**. The default configura
 - Six metrics: humidity, wind (direction/scale/speed), pressure, visibility, UV index, precipitation
 - Next 24 hours: horizontal strip with page buttons, including precipitation probability
 - Next 7 days: weekday, icon, condition, precipitation probability, low/high plus a temperature range bar
+  (for *today* the bar shows what is still ahead, matching the 24-hour strip; hover for the whole day)
   (grey track spans this week's low…high, the coloured part is that day's range; the week span is printed
   next to the heading and hovering shows the exact numbers; can be disabled in the settings)
 - Sunrise, sunset, moon phase

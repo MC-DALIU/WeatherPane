@@ -215,6 +215,38 @@ function windDegrees(degree, compass) {
     return isNaN(bearing) ? NaN : Math.round(bearing);
 }
 
+// Max/min still ahead for the city's *today*, built from the hourly series and
+// the current temperature. Used because QWeather's daily temperatureMax/Min cover
+// the whole calendar day, including hours that are already gone — a cold front at
+// 09:00 can leave a 25° morning next to a 16° afternoon.
+// Returns {max, min, count}; count is how many hourly samples fall on today.
+function remainingTodayRange(hourlyRows, currentTemp, offsetMinutes, nowMs) {
+    var today = dateKeyAt(num(nowMs, Date.now()), offsetMinutes);
+    var max = -Infinity;
+    var min = Infinity;
+    var count = 0;
+    var cur = num(currentTemp, NaN);
+    if (!isNaN(cur)) {
+        max = cur;
+        min = cur;
+    }
+    var rows = hourlyRows || [];
+    for (var i = 0; i < rows.length; ++i) {
+        var p = cityParts(rows[i] && rows[i].time, offsetMinutes);
+        var value = num(rows[i] && rows[i].temp, NaN);
+        if (!p || isNaN(value)) {
+            continue;
+        }
+        if (dateKeyOf(p) !== today) {
+            continue;
+        }
+        max = Math.max(max, value);
+        min = Math.min(min, value);
+        count += 1;
+    }
+    return {max: max, min: min, count: count};
+}
+
 // ---------------------------------------------------------------- misc
 
 function uvKey(uv) {

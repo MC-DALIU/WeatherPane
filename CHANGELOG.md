@@ -1,5 +1,26 @@
 # Changelog / 更新日志
 
+## 1.0.3
+
+Patch release for the "today" temperature range. / 修正「今天」的温度区间。
+
+### English
+
+- The first row of the 7-day list now shows the range **still ahead today** instead of the whole calendar
+  day, so it no longer contradicts the 24-hour strip (a cold front can leave a 25° morning next to a 16°
+  afternoon; the strip only contains future hours)
+- Hovering the range bar still shows the whole-day range
+- The header's "today high / low" uses the same numbers
+- The calculation lives in `format.js` as a pure function and is unit-tested
+
+### 中文
+
+- 7 天列表的「今天」改为显示**剩余时段**的区间，不再和 24 小时条自相矛盾
+  （冷空气过境时，早上 25°、下午 16°，而 24 小时条只包含未来时段）
+- 悬停区间条仍可看到「今天全天」的区间
+- 头部的「今日最高/最低」同步使用同一组数值
+- 计算抽到 `format.js` 成为纯函数并补充了单测
+
 ## 1.0.2
 
 Patch release for the system-icon-theme mapping. / 修正系统图标主题的映射。
