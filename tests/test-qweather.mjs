@@ -346,3 +346,15 @@ test("hourlyCells gives \"now\" its own cell and keeps real clock labels", () =>
     // Without an observation the strip simply starts at the first hourly row.
     assert.equal(fmt.hourlyCells(hourly, NaN, "", off, now, "现在")[0].label, "11:00");
 });
+
+test("alert sender identifiers are made readable", () => {
+    const rows = api.normalizeAlerts({
+        alerts: [{
+            id: "x", senderName: "Ganzhou_Meteorological_Observatory",
+            severity: "minor", eventType: {name: "大风"}, headline: "h",
+            description: "d", issuedTime: "2026-12-08T00:35Z",
+            expireTime: "2026-12-09T03:35Z"
+        }]
+    });
+    assert.equal(rows[0].sender, "Ganzhou Meteorological Observatory");
+});

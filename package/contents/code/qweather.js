@@ -494,7 +494,9 @@ function normalizeAlerts(json) {
             severity: a.severity || "unknown",
             urgency: a.urgency || "unknown",
             certainty: a.certainty || "unknown",
-            sender: a.senderName || "",
+            // The English feed reports senders as identifiers such as
+            // "Ganzhou_Meteorological_Observatory"; make them readable.
+            sender: String(a.senderName || "").replace(/_/g, " ").replace(/\s+/g, " ").trim(),
             color: a.color || null,
             issued: a.issuedTime || "",
             onset: a.onsetTime || "",

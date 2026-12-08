@@ -14,7 +14,7 @@
         "License": "GPL-3.0-or-later",
         "Name": "天气窗",
         "Name[en]": "WeatherPane",
-        "Version": "1.0.4",
+        "Version": "1.0.5",
         "Website": "https://github.com/MC-DALIU/WeatherPane"
     },
     "X-Plasma-API-Minimum-Version": "6.0"

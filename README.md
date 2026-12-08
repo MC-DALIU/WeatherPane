@@ -98,7 +98,9 @@ Billing: the **first 50 000 requests per month are free**. The default configura
   Right-click the **desktop**, enter *Edit Mode*, then use the widget's settings button — or simply use
   *Open settings* in the popup
 - Current conditions: icon, temperature, condition text, feels-like, today's high/low
-- Weather alerts: severity colouring, title, description, issuer, validity (several can be shown)
+- Weather alerts: severity colouring, title, description, issuer, validity (several can be shown).
+  The alert text itself comes straight from the API in the language the widget requested; QWeather only
+  has English versions for some alerts, so an English UI can show a mix of English and Chinese alerts
 - Air quality: AQI badge (coloured by level), category, main pollutant, health advice
 - Six metrics: humidity, wind (direction/scale/speed), pressure, visibility, UV index, precipitation
 - Next 24 hours: horizontal strip with page buttons, including precipitation probability

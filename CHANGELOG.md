@@ -1,5 +1,22 @@
 # Changelog / 更新日志
 
+## 1.0.5
+
+Minor fix for weather alert display. / 预警显示的细节修正。
+
+### English
+
+- English alert feeds report the issuer as an identifier such as
+  `Ganzhou_Meteorological_Observatory`; the underscores are now turned into spaces
+- Documented that alert bodies are returned by the API in the requested language and that QWeather only has
+  English versions for some alerts, so an English UI can show a mix of English and Chinese
+
+### 中文
+
+- 英文预警把发布单位写成 `Ganzhou_Meteorological_Observatory` 这类标识符，现在会把下划线还原为空格
+- 文档说明预警正文由接口按其 `lang` 返回，和风只对部分预警提供英文版，
+  因此英文界面下可能出现中英混排
+
 ## 1.0.4
 
 Patch release for the 24-hour strip. / 修正 24 小时条的时间标注。
