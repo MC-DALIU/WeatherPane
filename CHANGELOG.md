@@ -1,5 +1,27 @@
 # Changelog / 更新日志
 
+## 1.0.6
+
+Patch release for the "updated X ago" header and the failure banner. / 修正「更新于」与失败提示。
+
+### English
+
+- After a successful refresh the header recomputes the relative time immediately; before, it kept the old
+  value until the next 30 s heartbeat, so a refresh that had visibly changed the numbers still showed
+  "updated 20 min ago"
+- `updatedAt` changes now always retranslate the header
+- The failure banner quotes the age of the data it is falling back to
+  ("… the values below are from just now"), so "just now" and "network unavailable" no longer look
+  contradictory — the banner describes the failed round, the timestamp describes the last good one
+
+### 中文
+
+- 刷新成功后立刻重算「更新于 N 分钟前」；此前要等 30 秒心跳才更新，
+  于是刚刷新完、数字明明变了，头部还写着「20 分钟前」
+- `updatedAt` 变化时一律重算头部文案
+- 失败横幅会带上"当前显示的数据是什么时候拿到的"（例如「下面仍是 刚刚 获取的数据」），
+  避免「刚刚 + 网络不可用」看起来自相矛盾——横幅说的是这一轮失败，时间戳说的是上一次成功
+
 ## 1.0.5
 
 Minor fix for weather alert display. / 预警显示的细节修正。

@@ -23,6 +23,7 @@ var strings = {
     "popup.configure": "Settings…",
     "popup.openSettings": "Open settings",
     "popup.failedDataset": "%1 was not updated this time — the previous values are still shown.",
+    "popup.failedDatasetAged": "%1 was not updated this time — the values below are from %2.",
     "dataset.current": "Current conditions",
     "dataset.hourly": "Next 24 hours",
     "dataset.daily": "Next 7 days",

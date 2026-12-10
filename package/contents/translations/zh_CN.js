@@ -28,6 +28,7 @@ var strings = {
     "popup.configure": "设置…",
     "popup.openSettings": "打开设置",
     "popup.failedDataset": "%1 这次没有更新，下面仍显示上一次成功获取的结果。",
+    "popup.failedDatasetAged": "%1 这次没有更新，下面仍是 %2 获取的数据。",
     "dataset.current": "实时天气",
     "dataset.hourly": "未来 24 小时",
     "dataset.daily": "未来 7 天",

@@ -63,12 +63,21 @@ Item {
     property string updatedText: ""
 
     function retranslate() {
-        errorText = _errorKey.length > 0 ? I18n.t(_errorKey, _errorArg) : "";
-        errorHint = (_errorKey.length > 0 && _errorDataset.length > 0 && hasData)
-            ? I18n.t("popup.failedDataset", I18n.t("dataset." + _errorDataset))
-            : "";
+        // updatedText first: the banner below quotes it, and both are derived
+        // from updatedAt / nowMs.
         var age = updatedAt > 0 ? Fmt.ageValue(updatedAt, nowMs) : null;
         updatedText = age ? I18n.t(age.key, age.n) : "";
+
+        errorText = _errorKey.length > 0 ? I18n.t(_errorKey, _errorArg) : "";
+        var datasetName = _errorDataset.length > 0 ? I18n.t("dataset." + _errorDataset) : "";
+        errorHint = "";
+        if (_errorKey.length === 0 || datasetName.length === 0 || !hasData) {
+            errorHint = "";
+        } else if (updatedText.length > 0) {
+            errorHint = I18n.t("popup.failedDatasetAged", datasetName, updatedText);
+        } else {
+            errorHint = I18n.t("popup.failedDataset", datasetName);
+        }
     }
 
     onNowMsChanged: {
@@ -76,6 +85,7 @@ Item {
             retranslate();
         }
     }
+    onUpdatedAtChanged: provider.retranslate()
 
     // --------------------------------------------------- pre-formatted view data
     property var hourlyRows: []
@@ -329,6 +339,10 @@ Item {
 
         if (kind === "current") {
             updatedAt = Date.now();
+            // updatedText is derived, and nothing else recomputes it until the
+            // 30 s heartbeat — that is why the header kept saying "20 min ago"
+            // right after a refresh that had visibly updated the numbers.
+            provider.retranslate();
         }
         _rebuild();
         refreshed();
