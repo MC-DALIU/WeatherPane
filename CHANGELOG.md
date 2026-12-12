@@ -1,129 +1,72 @@
 # Changelog / 更新日志
 
+<!-- 1.0.1–1.0.5 是仓库内的迭代版本，只打了 tag，没有单独发布 GitHub Release；
+     1.0.6 是自 1.0.0 之后第一个对外发布版本，下面按"修复 / 变更 / 文档"汇总。 -->
+<!-- 1.0.1–1.0.5 were internal iterations (tagged but never released on GitHub).
+     1.0.6 is the first published release since 1.0.0 and rolls all of them up. -->
+
 ## 1.0.6
 
-Patch release for the "updated X ago" header and the failure banner. / 修正「更新于」与失败提示。
+First release published since 1.0.0 — rolls up every fix from 1.0.1–1.0.5.
+1.0.0 之后第一个对外发布的版本，汇总了 1.0.1–1.0.5 的全部修复。
 
-### English
+### Fixed / 修复
 
-- After a successful refresh the header recomputes the relative time immediately; before, it kept the old
-  value until the next 30 s heartbeat, so a refresh that had visibly changed the numbers still showed
-  "updated 20 min ago"
-- `updatedAt` changes now always retranslate the header
-- The failure banner quotes the age of the data it is falling back to
-  ("… the values below are from just now"), so "just now" and "network unavailable" no longer look
-  contradictory — the banner describes the failed round, the timestamp describes the last good one
+- **Error banner printed a literal `%1`** instead of the reason: the error argument was written to the
+  wrong object, so it stayed empty. A missing translation argument can no longer leak `%1`/`%2`.
+  错误横幅把 `%1` 原样显示：错误参数写到了错误的对象上；翻译参数缺失时也不会再残留占位符。
+- **"Updated X ago" stayed stale after a refresh**: the relative time is derived and was only recomputed on
+  the 30 s heartbeat, so a refresh that had visibly changed the numbers still said "updated 20 min ago".
+  刷新后「更新于」不更新：派生文本只在 30 秒心跳时重算，现在成功落地后立即重算。
+- **Failure banner now names the dataset** that failed (current / hourly / daily / air quality / alerts) and
+  quotes the age of the data it falls back to, so "just now" next to "network unavailable" is no longer
+  confusing.
+  失败横幅会说明是哪一项数据没更新，并带上当前数据的获取时间。
+- **24-hour strip skipped an hour**: the first hourly row (the next full hour) was relabelled "now", so at
+  10:27 the strip went from "now" straight to 12:00 and 11:00 disappeared. "Now" is now its own cell built
+  from the current observation and every hourly cell keeps its real clock label; past hours are skipped.
+  24 小时条少一格：第一个整点被改写成「现在」，10:27 时看起来直接跳到 12:00；现在「现在」用实时观测成格。
+- **"Today" range contradicted the 24-hour strip**: the daily high/low cover the whole calendar day
+  (a cold front can leave a 25° morning and a 16° afternoon), so today's row now shows the range still
+  ahead, with the whole-day range in the tooltip. The header's today high/low uses the same numbers.
+  「今天」区间与 24 小时条矛盾：改为显示剩余时段，全天区间放进悬停提示。
+- **System icon theme mapping** made light rain look like a downpour (every intensity mapped to
+  `weather-showers`). Light rain now uses the sparse `weather-showers-scattered`, and freezing rain, sleet,
+  hail and snow showers map to their own theme icons.
+  系统图标主题映射：小雨不再用暴雨样式；冻雨/雨夹雪/冰雹/阵雪改用对应图标。
+- **English alerts showed the issuer as an identifier** (`Ganzhou_Meteorological_Observatory`); underscores
+  are now shown as spaces.
+  英文预警的发布单位标识符把下划线显示为空格。
 
-### 中文
+### Changed / 变更
 
-- 刷新成功后立刻重算「更新于 N 分钟前」；此前要等 30 秒心跳才更新，
-  于是刚刷新完、数字明明变了，头部还写着「20 分钟前」
-- `updatedAt` 变化时一律重算头部文案
-- 失败横幅会带上"当前显示的数据是什么时候拿到的"（例如「下面仍是 刚刚 获取的数据」），
-  避免「刚刚 + 网络不可用」看起来自相矛盾——横幅说的是这一轮失败，时间戳说的是上一次成功
+- Failed requests write one journal line with dataset, failure kind and status, so bug reports are
+  actionable: `journalctl --user -b | grep weatherpane`.
+  请求失败会向 journal 写一行日志（数据集、失败类型、状态码），便于反馈问题。
+- Range-bar tooltip distinguishes "rest of today" / "whole day" / "this week".
+  区间条悬停文案区分「剩余时段 / 今天全天 / 本周」。
 
-## 1.0.5
+### Docs & tests / 文档与测试
 
-Minor fix for weather alert display. / 预警显示的细节修正。
+- Documented that desktop themes have no rain-intensity icons, and that alert bodies come from the API in
+  the requested language (QWeather only translates some alerts, so an English UI can mix languages).
+  文档说明主题图标没有雨量强度、预警正文由接口按 `lang` 返回且只有部分有英文版。
+- Test suite grew from 19 to 26 cases: translation placeholders, dataset labels, theme-icon mapping,
+  hourly cell labelling, remaining-day range, alert sender formatting, and static guards that fail when a
+  component is instantiated without a required property or a file reads `root.*` without owning it.
+  测试从 19 项增至 26 项，并新增两类静态检查（漏传组件参数、跨文件误用 `root.*`）。
 
-### English
+## 1.0.1 – 1.0.5
 
-- English alert feeds report the issuer as an identifier such as
-  `Ganzhou_Meteorological_Observatory`; the underscores are now turned into spaces
-- Documented that alert bodies are returned by the API in the requested language and that QWeather only has
-  English versions for some alerts, so an English UI can show a mix of English and Chinese
+Internal iterations, tagged but not released separately. / 仓库内迭代版本（只打了 tag）。
 
-### 中文
-
-- 英文预警把发布单位写成 `Ganzhou_Meteorological_Observatory` 这类标识符，现在会把下划线还原为空格
-- 文档说明预警正文由接口按其 `lang` 返回，和风只对部分预警提供英文版，
-  因此英文界面下可能出现中英混排
-
-## 1.0.4
-
-Patch release for the 24-hour strip. / 修正 24 小时条的时间标注。
-
-### English
-
-- "Now" is its own cell built from the current observation; every hourly cell keeps its real clock label.
-  Before, the first hourly row (the next full hour) was relabelled "now", so at 10:27 the strip jumped from
-  "now" straight to 12:00 and the 11:00 reading disappeared
-- Hourly rows that are already in the past are skipped
-- The cell building is a pure function in `format.js` with a unit test
-
-### 中文
-
-- 「现在」改用实时观测单独成一格，后续每小时保留真实整点标注；
-  之前第一个整点（11:00）被改写成「现在」，于是 10:27 看过去就像直接跳到了 12:00
-- 已过去的整点会被跳过
-- 这段逻辑抽成 `format.js` 的纯函数并补了单测
-
-## 1.0.3
-
-Patch release for the "today" temperature range. / 修正「今天」的温度区间。
-
-### English
-
-- The first row of the 7-day list now shows the range **still ahead today** instead of the whole calendar
-  day, so it no longer contradicts the 24-hour strip (a cold front can leave a 25° morning next to a 16°
-  afternoon; the strip only contains future hours)
-- Hovering the range bar still shows the whole-day range
-- The header's "today high / low" uses the same numbers
-- The calculation lives in `format.js` as a pure function and is unit-tested
-
-### 中文
-
-- 7 天列表的「今天」改为显示**剩余时段**的区间，不再和 24 小时条自相矛盾
-  （冷空气过境时，早上 25°、下午 16°，而 24 小时条只包含未来时段）
-- 悬停区间条仍可看到「今天全天」的区间
-- 头部的「今日最高/最低」同步使用同一组数值
-- 计算抽到 `format.js` 成为纯函数并补充了单测
-
-## 1.0.2
-
-Patch release for the system-icon-theme mapping. / 修正系统图标主题的映射。
-
-### English
-
-- Light rain (小雨) now uses `weather-showers-scattered` instead of the steady-rain icon, so it no longer
-  reads as a downpour; moderate rain and above keep `weather-showers`
-- Freezing rain, sleet, hail and snow showers now map to their own theme icons
-  (`weather-freezing-rain`, `weather-snow-rain`, `weather-hail`, `weather-snow-scattered`)
-- Documented the limitation that desktop themes have no rain-intensity icons: in theme mode the icon shows
-  the weather type and the intensity is carried by the text next to it
-- New test asserting light and moderate rain stay distinguishable in the mapping
-
-### 中文
-
-- 小雨改用 `weather-showers-scattered`（稀疏雨点样式），不再看起来像暴雨；中雨及以上仍用 `weather-showers`
-- 冻雨、雨夹雪、冰雹、阵雪改用主题里各自对应的图标
-- 文档说明桌面主题没有雨量强度图标：选主题图标时，图标表达类型，强度看旁边的文字
-- 新增测试，确保小雨与中雨在映射上可区分
-
-## 1.0.1
-
-Patch release. / 补丁版本。
-
-### English
-
-- Fixed the network error banner printing a literal `%1` instead of the reason: the error argument was
-  written to the wrong object, so it stayed empty
-- A missing translation argument no longer leaves a `%1` placeholder in the text
-- The banner now names the dataset that failed (current conditions, hourly, daily, air quality, alerts)
-  and states that the previous values are still shown
-- Failed requests log one line to the journal with the dataset, failure kind and status, to make issue
-  reports actionable
-- New regression tests: translation placeholders, dataset labels, and a guard that a file reading `root.*`
-  must declare its own `id: root`
-
-### 中文
-
-- 修复网络错误横幅把 `%1` 原样显示出来的问题：错误参数写到了错误的对象上，导致取到空值
-- 翻译参数缺失时不再残留 `%1` 占位符
-- 横幅现在会说明是哪一项数据没更新（实时天气 / 未来 24 小时 / 未来 7 天 / 空气质量 / 天气预警），
-  并提示下方仍是上一次成功获取的结果
-- 请求失败会往 journal 写一行日志（数据集、失败类型、状态码），便于反馈问题
-- 新增回归测试：翻译占位符、数据集键完整性、以及"读了 `root.*` 的文件必须自己声明 `id: root`"
+| 版本 | 内容 / Contents |
+| --- | --- |
+| 1.0.1 | `%1` in the error banner, failing dataset named, journal line, translation placeholder guards |
+| 1.0.2 | system icon theme mapping: light rain vs. downpour, freezing rain / sleet / hail / snow showers |
+| 1.0.3 | "today" shows the range still ahead instead of the whole calendar day |
+| 1.0.4 | 24-hour strip: "now" is the current observation, hourly cells keep their real clock label |
+| 1.0.5 | alert issuer identifiers humanised, docs on mixed-language alert bodies |
 
 ## 1.0.0
 
@@ -144,7 +87,7 @@ First public release. / 首个公开发布版本。
 - Settings button in the popup and in the first-run block (a desktop widget cannot rely on a context menu)
 - Engineering: QWeather v1 API with a per-account host; layered refresh with exponential backoff
   (current/alerts 10 min, hourly ≥30 min, AQI ≥60 min, daily ≥180 min); debounced city switch with a
-  request-generation guard; pure-JS networking and parsing layer with 19 unit tests, a local fake API,
+  request-generation guard; pure-JS networking and parsing layer with unit tests, a local fake API,
   QML render previews and a city-switch regression test
 
 ### 中文
@@ -161,5 +104,4 @@ First public release. / 首个公开发布版本。
 - 弹窗内与首启界面都提供设置按钮（桌面组件不能依赖右键菜单）
 - 工程：全部走和风天气 v1 接口（每账号独立 API Host）；分层刷新 + 指数退避
   （实时/预警 10 分钟、逐小时 ≥30 分钟、AQI ≥60 分钟、7 天 ≥180 分钟）；
-  城市切换防抖 + 请求代次校验；纯 JS 网络/解析层，19 项单元测试 + 本地假 API + QML 渲染预览 +
-  城市切换回归测试
+  城市切换防抖 + 请求代次校验；纯 JS 网络/解析层 + 本地假 API + QML 渲染预览 + 城市切换回归测试

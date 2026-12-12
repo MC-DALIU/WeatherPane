@@ -159,7 +159,8 @@ automatically). The file format is documented in [docs/TRANSLATIONS.md](docs/TRA
 No real credentials are needed to work on the widget:
 
 ```bash
-# Pure logic tests (URL building, error mapping, response normalisation, time zones, translation completeness), 19 tests
+# Pure logic tests (URL building, error mapping, response normalisation, time zones,
+# translation completeness, theme-icon mapping, hourly labelling), 26 tests
 node --test tests/
 
 # Everything: logic tests + fake API + city-switch regression test + rendered screenshots

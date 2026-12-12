@@ -11,7 +11,7 @@ package.
 git branch -M main
 git remote add origin git@github.com:MC-DALIU/WeatherPane.git
 git push -u origin main
-git push origin v1.0.2
+git push origin v1.0.6
 ```
 
 Suggested repository settings:
@@ -20,14 +20,18 @@ Suggested repository settings:
 - **Topics**: `kde` `plasma` `plasma6` `plasmoid` `weather` `qweather` `qt6` `qml`
 - **License**: detected automatically from `LICENSE` (GPL-3.0)
 
+> 1.0.1–1.0.5 are tagged in the repository but were never published as releases; 1.0.6 is the first
+> release since 1.0.0 and its notes roll all of them up. / 1.0.1–1.0.5 只打了 tag，未单独发布；
+> 1.0.6 的正文汇总了它们的全部修复。
+
 Release:
 
 ```bash
 bash scripts/build.sh
 ```
 
-Then *Drafts a new release* → tag `v1.0.2` → title `WeatherPane 1.0.2` → paste the body from
-[docs/release-notes-1.0.2.md](release-notes-1.0.2.md) → attach
+Then *Drafts a new release* → tag `v1.0.6` → title `WeatherPane 1.0.6` → paste the body from
+[docs/release-notes-1.0.6.md](release-notes-1.0.6.md) → attach
 `dist/org.mcdaliu.plasma.weatherpane-<version>.tar.gz`.
 
 ---
