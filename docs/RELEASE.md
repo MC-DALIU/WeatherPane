@@ -74,6 +74,12 @@ Plasma 6 面板天气组件：面板显示实时天气，点击展开详情与�
 > text). Keep the listing in plain text, with quoted labels instead of asterisks, ASCII arrows, and
 > bare URLs. That is what the two `.txt` files above contain.
 
+### Changelog tab (Markdown)
+
+The store's *Changelog* field **does** render Markdown (it has an editor toolbar), unlike the Description
+field. Paste the body of [docs/store-changelog-1.0.6.md](store-changelog-1.0.6.md) into *Changelog Text*
+and set *Changelog Title* to `1.0.6`. Keep it compact: one entry per release, English first then Chinese.
+
 **Screenshot order**: `docs/screenshots/popup.png` → `panel.png` → `settings.png` → `settings-display.png`
 
 ---
