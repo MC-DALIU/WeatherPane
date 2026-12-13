@@ -5,13 +5,21 @@
 <!-- 1.0.1–1.0.5 were internal iterations (tagged but never released on GitHub).
      1.0.6 is the first published release since 1.0.0 and rolls all of them up. -->
 
-## 1.0.6
+## 1.0.7
 
-First release published since 1.0.0 — rolls up every fix from 1.0.1–1.0.5.
-1.0.0 之后第一个对外发布的版本，汇总了 1.0.1–1.0.5 的全部修复。
+First release published since 1.0.0 — rolls up every fix from 1.0.1–1.0.6.
+1.0.0 之后第一个对外发布的版本，汇总了 1.0.1–1.0.6 的全部修复。
 
 ### Fixed / 修复
 
+- **The error banner came back after every successful refresh.** `retranslate()` derives the banner from the
+  stored error key, and that key was never cleared when a dataset recovered — so one transient failure
+  stayed on screen forever, paired with a fresh "just now" timestamp. A recovering dataset now clears its
+  error (other datasets that are still broken keep reporting).
+  网络横幅在刷新成功后"复活"：`retranslate()` 会用保存的错误键重新生成文案，而这个键在数据恢复后从未被清除。
+- **The failure log path threw**: it called an undefined helper, so a real network error could break the
+  retry/backoff code. Logging now prints dataset, kind, status and detail.
+  失败日志调用了一个不存在的函数，真实出错时会打断退避逻辑。
 - **Error banner printed a literal `%1`** instead of the reason: the error argument was written to the
   wrong object, so it stayed empty. A missing translation argument can no longer leak `%1`/`%2`.
   错误横幅把 `%1` 原样显示：错误参数写到了错误的对象上；翻译参数缺失时也不会再残留占位符。
@@ -56,7 +64,7 @@ First release published since 1.0.0 — rolls up every fix from 1.0.1–1.0.5.
   component is instantiated without a required property or a file reads `root.*` without owning it.
   测试从 19 项增至 26 项，并新增两类静态检查（漏传组件参数、跨文件误用 `root.*`）。
 
-## 1.0.1 – 1.0.5
+## 1.0.1 – 1.0.6
 
 Internal iterations, tagged but not released separately. / 仓库内迭代版本（只打了 tag）。
 
@@ -67,6 +75,7 @@ Internal iterations, tagged but not released separately. / 仓库内迭代版本
 | 1.0.3 | "today" shows the range still ahead instead of the whole calendar day |
 | 1.0.4 | 24-hour strip: "now" is the current observation, hourly cells keep their real clock label |
 | 1.0.5 | alert issuer identifiers humanised, docs on mixed-language alert bodies |
+| 1.0.6 | "updated X ago" recomputed right after a refresh; failure banner quotes the data's age |
 
 ## 1.0.0
 

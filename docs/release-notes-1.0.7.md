@@ -1,10 +1,16 @@
-# WeatherPane 1.0.6
+# WeatherPane 1.0.7
 
-First release published since 1.0.0. It rolls up every fix made in 1.0.1–1.0.5, which were tagged in the
+First release published since 1.0.0. It rolls up every fix made in 1.0.1–1.0.6, which were tagged in the
 repository but never published separately.
 
 ## Fixed
 
+- **The error banner came back after every successful refresh** — the banner is derived from a stored error
+  key that was never cleared when a dataset recovered, so one transient network hiccup stayed on screen
+  forever, paired with a fresh "just now" timestamp. A recovering dataset now clears its error, while other
+  datasets that are still failing keep reporting.
+- **The failure logging path threw an exception** (it called an undefined helper), which could break the
+  backoff code on a real network error. It now logs dataset, kind, status and detail.
 - **Error banner printed a literal `%1`** instead of the reason — the error argument was written to the
   wrong object, so it stayed empty. A missing translation argument can no longer leak `%1` / `%2` either.
 - **"Updated X ago" stayed stale after a refresh** — the relative time is derived and used to be recomputed
@@ -43,12 +49,17 @@ repository but never published separately.
 
 ---
 
-# 天气窗 WeatherPane 1.0.6
+# 天气窗 WeatherPane 1.0.7
 
 1.0.0 之后第一个对外发布的版本，汇总了 1.0.1–1.0.5 的全部修复（这些版本只打了 tag，没有单独发布）。
 
 ## 修复
 
+- **网络横幅在刷新成功后"复活"**：横幅由保存的错误键派生，而数据恢复后这个键从未被清除，
+  于是一次偶发网络抖动会永久留在界面上，还配上新的「刚刚」时间。现在数据集恢复即清除自己的错误，
+  其他仍在失败的数据集继续报告。
+- **失败日志会抛异常**（调用了不存在的函数），真实网络错误时可能打断退避逻辑；现在会完整打印
+  数据集、类型、状态码与详情。
 - **错误横幅把 `%1` 原样显示**：错误参数写到了错误的对象上，取到空值；翻译参数缺失时也不会再残留占位符。
 - **刷新后「更新于」不更新**：相对时间是派生文本，原来只在 30 秒心跳时重算，所以数字明明变了还写着
   「20 分钟前」。

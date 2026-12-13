@@ -62,6 +62,28 @@ Item {
     property real nowMs: Date.now()
     property string updatedText: ""
 
+    function setError(key, arg, dataset) {
+        provider._errorKey = key || "";
+        provider._errorArg = arg === undefined ? null : arg;
+        provider._errorDataset = dataset || "";
+        provider.retranslate();
+    }
+
+    // A dataset that recovers must clear the error it produced. Without this the
+    // banner is resurrected by every later retranslate() (which derives errorText
+    // from _errorKey), so a single transient failure stuck around forever.
+    function clearErrorFor(kind) {
+        if (provider._errorKey.length === 0) {
+            return;
+        }
+        if (provider._errorDataset.length > 0 && provider._errorDataset !== kind) {
+            return; // another dataset is still broken, keep reporting it
+        }
+        provider._errorKey = "";
+        provider._errorArg = null;
+        provider._errorDataset = "";
+    }
+
     function retranslate() {
         // updatedText first: the banner below quotes it, and both are derived
         // from updatedAt / nowMs.
@@ -251,8 +273,7 @@ Item {
     function _fetchAll(force) {
         var host = apiHost;
         if (!QW.baseUrl(host)) {
-            provider._errorKey = "error.invalidHost";
-            provider.retranslate();
+            provider.setError("error.invalidHost", null, "");
             fatal = true;
             return;
         }
@@ -316,6 +337,7 @@ Item {
         _failedRounds = 0;
         _nextAttemptAt = 0;
         fatal = false;
+        provider.clearErrorFor(kind);
         errorText = "";
         errorHint = "";
 
@@ -357,14 +379,13 @@ Item {
             return;
         }
         const info = QW.errorInfo(err);
-        provider._errorKey = info ? info.key : "";
-        provider._errorArg = info ? info.arg : null;
-        provider._errorDataset = kind || "";
+        provider.setError(info ? info.key : "", info ? info.arg : null, kind);
         // One line in the journal is worth a support ticket: it names the exact
         // dataset and failure kind without exposing the key.
-        console.warn("weatherpane: request failed [", kind || "?", "]",
-                     err.kind || "", err.status || loaderStatus(err), err.detail || "");
-        provider.retranslate();
+        console.warn("weatherpane: request failed [" + (kind || "?") + "]"
+                     + " kind=" + (err.kind || "?")
+                     + " status=" + (err.status || 0)
+                     + " detail=" + (err.detail || ""));
         if (QW.isFatalError(err)) {
             fatal = true;
             return;

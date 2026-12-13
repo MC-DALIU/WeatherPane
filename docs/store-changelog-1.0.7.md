@@ -1,9 +1,11 @@
-## 1.0.6
+## 1.0.7
 
-First release published since 1.0.0 — rolls up every fix made in 1.0.1–1.0.5.
+First release published since 1.0.0 — rolls up every fix made in 1.0.1–1.0.6.
 
 **Fixed**
 
+- The network banner came back after every successful refresh (a stale error was never cleared)
+- The failure logging path threw an exception on real network errors
 - Error banner printed a literal `%1` instead of the reason
 - "Updated X ago" stayed stale right after a refresh
 - The failure banner now names the dataset that failed and quotes the age of the data it falls back to
@@ -21,8 +23,10 @@ First release published since 1.0.0 — rolls up every fix made in 1.0.1–1.0.5
 
 **中文**
 
-自 1.0.0 之后首个发布，汇总 1.0.1–1.0.5 的全部修复。
+自 1.0.0 之后首个发布，汇总 1.0.1–1.0.6 的全部修复。
 
+- 网络横幅在刷新成功后"复活"：过期的错误从未被清除
+- 失败日志在真实网络错误时会抛异常
 - 错误横幅把 `%1` 原样显示，现在显示具体原因
 - 刷新后「更新于」不更新，现在立即重算
 - 失败横幅说明是哪一项数据没更新，并带上当前数据的获取时间

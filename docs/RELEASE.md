@@ -11,7 +11,7 @@ package.
 git branch -M main
 git remote add origin git@github.com:MC-DALIU/WeatherPane.git
 git push -u origin main
-git push origin v1.0.6
+git push origin v1.0.7
 ```
 
 Suggested repository settings:
@@ -20,8 +20,8 @@ Suggested repository settings:
 - **Topics**: `kde` `plasma` `plasma6` `plasmoid` `weather` `qweather` `qt6` `qml`
 - **License**: detected automatically from `LICENSE` (GPL-3.0)
 
-> 1.0.1–1.0.5 are tagged in the repository but were never published as releases; 1.0.6 is the first
-> release since 1.0.0 and its notes roll all of them up. / 1.0.1–1.0.5 只打了 tag，未单独发布；
+> 1.0.1–1.0.6 are tagged in the repository but were never published as releases; 1.0.6 is the first
+> release since 1.0.0 and its notes roll all of them up. / 1.0.1–1.0.6 只打了 tag，未单独发布；
 > 1.0.6 的正文汇总了它们的全部修复。
 
 Release:
@@ -30,8 +30,8 @@ Release:
 bash scripts/build.sh
 ```
 
-Then *Drafts a new release* → tag `v1.0.6` → title `WeatherPane 1.0.6` → paste the body from
-[docs/release-notes-1.0.6.md](release-notes-1.0.6.md) → attach
+Then *Drafts a new release* → tag `v1.0.7` → title `WeatherPane 1.0.7` → paste the body from
+[docs/release-notes-1.0.7.md](release-notes-1.0.7.md) → attach
 `dist/org.mcdaliu.plasma.weatherpane-<version>.tar.gz`.
 
 ---
@@ -77,7 +77,7 @@ Plasma 6 面板天气组件：面板显示实时天气，点击展开详情与�
 ### Changelog tab (Markdown)
 
 The store's *Changelog* field **does** render Markdown (it has an editor toolbar), unlike the Description
-field. Paste the body of [docs/store-changelog-1.0.6.md](store-changelog-1.0.6.md) into *Changelog Text*
+field. Paste the body of [docs/store-changelog-1.0.7.md](store-changelog-1.0.7.md) into *Changelog Text*
 and set *Changelog Title* to `1.0.6`. Keep it compact: one entry per release, English first then Chinese.
 
 **Screenshot order**: `docs/screenshots/popup.png` → `panel.png` → `settings.png` → `settings-display.png`
